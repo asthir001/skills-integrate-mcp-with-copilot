@@ -28,26 +28,43 @@ header h1 {
   margin-bottom: 10px;
 }
 
+
 main {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 30px;
   justify-content: center;
 }
 
 @media (min-width: 768px) {
   main {
-    grid-template-columns: 2fr 1fr;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 30px;
+  }
+  #signup-container, #activities-container {
+    max-width: 500px;
+    width: 100%;
   }
 }
 
-section {
+@media (max-width: 767px) {
+  #signup-container, #activities-container {
+    width: 100%;
+    max-width: 100%;
+  }
+  .activity-card {
+    font-size: 1rem;
+  }
+}
+
   background-color: white;
   padding: 20px;
   border-radius: 5px;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   width: 100%;
-  max-width: 500px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
 }
 
 section h3 {
@@ -57,12 +74,31 @@ section h3 {
   color: #1a237e;
 }
 
-.activity-card {
-  margin-bottom: 15px;
-  padding: 15px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  background-color: #f9f9f9;
+  .activity-card {
+    margin-bottom: 15px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    box-sizing: border-box;
+    width: 100%;
+  }
+.register-btn {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #1a237e;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.register-btn:hover {
+  background-color: #3949ab;
+}
 }
 
 .activity-card h4 {
